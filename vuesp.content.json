@@ -1,0 +1,25 @@
+{
+  "$schema": "https://vuesp.ru/schemas/vuesp-content.json",
+  "version": 1,
+  "blocks": [
+    {
+      "type": "markdown",
+      "text": {
+        "ru": "## vuesp.zigbee-hub-c6\n\nНативный Zigbee-координатор на ESP32-C6. Поддерживает устройства Zigbee, профили VPZ2, каталог Zigbee2MQTT, Tuya DP, raw-диагностику, permit join, удаление/сброс сети и сценарии ScriptRunner.",
+        "en": "## vuesp.zigbee-hub-c6\n\nNative ESP32-C6 Zigbee coordinator with device management, VPZ2 profiles, Zigbee2MQTT catalog, Tuya DP, raw diagnostics, permit join, device removal/reset and ScriptRunner."
+      }
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": {
+        "ru": "Коротко",
+        "en": "Summary"
+      },
+      "text": {
+        "ru": "ESP32-C6-DevKitC-1, нативный ESP-Zigbee SDK, Wi-Fi + Zigbee coexist, OTA и LittleFS.",
+        "en": "ESP32-C6-DevKitC-1, native ESP-Zigbee SDK, Wi-Fi + Zigbee coexist, OTA and LittleFS."
+      }
+    }
+  ]
+}

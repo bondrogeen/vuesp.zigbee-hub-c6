@@ -1,0 +1,32 @@
+id: discovery
+version: 1
+
+label:
+  ru: Discovery
+  en: Discovery
+description:
+  ru: Поиск устройств Vuesp в локальной сети.
+  en: Vuesp device discovery in the local network.
+
+category: firmware
+default: true
+removable: true
+
+firmware:
+  files:
+    - src/discovery
+  srcFilter:
+    exclude:
+      - discovery/*
+  lifecycle:
+    order: 60
+    include: src/discovery/discovery.h
+    setup:
+      call: setupDiscovery
+      stage: setup-after-server
+    loop:
+      call: loopDiscovery
+      stage: loop-before-server
+  protocol:
+    file: src/discovery/protocol/structs.h
+    structs: [Discovery]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://vuesp.ru/schemas/vuesp.json",
+  "version": 1,
+  "name": "vuesp.zigbee-hub-c6",
+  "summary": "Zigbee-координатор на ESP32-C6 с веб-интерфейсом и ScriptRunner",
+  "description": "## vuesp.zigbee-hub-c6\n\nНативный Zigbee-координатор на ESP32-C6: устройства, профили VPZ2, каталог Zigbee2MQTT, Tuya DP, raw-диагностика и ScriptRunner.",
+  "content": "vuesp.content.json",
+  "screenshots": [],
+  "platforms": [
+    "esp32-c6"
+  ],
+  "tags": [
+    "zigbee",
+    "esp32-c6",
+    "vuesp",
+    "iot",
+    "home-automation"
+  ],
+  "createdWith": "vuesp-create@2.2.0",
+  "createdAt": "2026-12-30T21:35:37.276Z",
+  "template": {
+    "source": "/home/brg/github/pets/vuesp-projects/vuesp",
+    "commit": "1f8212259234078edad7278fbbcccd4007dd19cd"
+  }
+}

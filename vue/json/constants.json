@@ -1,0 +1,115 @@
+{
+  "items": {
+    "DEF_UDP_TEXT": {
+      "value": 0,
+      "group": "udp",
+      "description": "Text, 31 chars max",
+      "result": "string"
+    },
+    "DEF_UDP_INT": {
+      "value": 1,
+      "group": "udp",
+      "description": "int32",
+      "result": "number"
+    },
+    "DEF_UDP_UINT": {
+      "value": 2,
+      "group": "udp",
+      "description": "uint32",
+      "result": "number"
+    },
+    "DEF_UDP_FLOAT": {
+      "value": 3,
+      "group": "udp",
+      "description": "float32",
+      "result": "number"
+    },
+    "DEF_UDP_BYTES": {
+      "value": 4,
+      "group": "udp",
+      "description": "Bytes, 64 max",
+      "result": "array"
+    },
+    "ZIGBEE_OFF": {
+      "value": 0,
+      "group": "zigbee",
+      "description": "Power off (On/Off)",
+      "result": "number"
+    },
+    "ZIGBEE_ON": {
+      "value": 1,
+      "group": "zigbee",
+      "description": "Power on",
+      "result": "number"
+    },
+    "ZIGBEE_TOGGLE": {
+      "value": 2,
+      "group": "zigbee",
+      "description": "Toggle",
+      "result": "number"
+    },
+    "ZIGBEE_LEVEL": {
+      "value": 3,
+      "group": "zigbee",
+      "description": "Set level 0..254",
+      "result": "number"
+    },
+    "ZIGBEE_COLOR_TEMP": {
+      "value": 4,
+      "group": "zigbee",
+      "description": "Color temperature, mireds",
+      "result": "number"
+    },
+    "ZIGBEE_COVER_OPEN": {
+      "value": 5,
+      "group": "zigbee",
+      "description": "Cover open",
+      "result": "number"
+    },
+    "ZIGBEE_COVER_CLOSE": {
+      "value": 6,
+      "group": "zigbee",
+      "description": "Cover close",
+      "result": "number"
+    },
+    "ZIGBEE_COVER_STOP": {
+      "value": 7,
+      "group": "zigbee",
+      "description": "Cover stop",
+      "result": "number"
+    },
+    "ZIGBEE_COVER_POSITION": {
+      "value": 8,
+      "group": "zigbee",
+      "description": "Cover position 0..100",
+      "result": "number"
+    },
+    "ZIGBEE_LOCK": {
+      "value": 9,
+      "group": "zigbee",
+      "description": "Lock door",
+      "result": "number"
+    },
+    "ZIGBEE_UNLOCK": {
+      "value": 10,
+      "group": "zigbee",
+      "description": "Unlock door",
+      "result": "number"
+    },
+    "ZIGBEE_SETPOINT": {
+      "value": 11,
+      "group": "zigbee",
+      "description": "Thermostat heating setpoint, °C",
+      "result": "number"
+    }
+  },
+  "args": {
+    "getData": [
+      "udp"
+    ],
+    "zigbeeCmd": [
+      null,
+      "zigbee"
+    ]
+  }
+}

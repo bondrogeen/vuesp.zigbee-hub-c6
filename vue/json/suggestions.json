@@ -1,0 +1,108 @@
+[
+  {
+    "label": "udp",
+    "type": "func",
+    "insert": "udp(${0}, ${1})",
+    "detail": "udp(peer:number, value:string | number | array) => ok:number",
+    "description": "Send UDP data."
+  },
+  {
+    "label": "udp",
+    "type": "event",
+    "detail": "UDP packet from a peer<br>peer:number<br>type:number (0 text, 1 int, 2 uint, 3 float, 4 bytes)<br>size:number"
+  },
+  {
+    "label": "ds",
+    "type": "func",
+    "insert": "ds(${0})",
+    "detail": "ds(id:string | number) => temperature:float",
+    "description": "Dallas temperature."
+  },
+  {
+    "label": "dsCount",
+    "type": "func",
+    "insert": "dsCount()",
+    "detail": "dsCount() => count:uint",
+    "description": "Dallas sensor count."
+  },
+  {
+    "label": "emit",
+    "type": "func",
+    "insert": "emit(${0}, ${1})",
+    "detail": "emit(name:string, value:string | number | array) => delivered:number",
+    "description": "Publish typed event to subscribers."
+  },
+  {
+    "label": "getData",
+    "type": "func",
+    "insert": "getData(${0})",
+    "detail": "getData(type:number) => any",
+    "description": "Read event payload."
+  },
+  {
+    "label": "zigbeePermit",
+    "type": "func",
+    "insert": "zigbeePermit(${0})",
+    "detail": "zigbeePermit(seconds:number) => ok:number",
+    "description": "Enable Zigbee permit join for 0..254 seconds (0 turns it off)."
+  },
+  {
+    "label": "zigbeeCmd",
+    "type": "func",
+    "insert": "zigbeeCmd(${0}, ${1}, ${2}, ${3})",
+    "detail": "zigbeeCmd(short:number, command:number, value?:number, endpoint?:number) => ok:number",
+    "description": "Send a Zigbee command (command constants ZIGBEE_OFF..ZIGBEE_SETPOINT)."
+  },
+  {
+    "label": "zigbeeRead",
+    "type": "func",
+    "insert": "zigbeeRead(${0}, ${1})",
+    "detail": "zigbeeRead(short:number, attr:string) => ok:number",
+    "description": "Queue a Zigbee attribute read by attribute name."
+  },
+  {
+    "label": "zigbeeCount",
+    "type": "func",
+    "insert": "zigbeeCount()",
+    "detail": "zigbeeCount() => count:uint",
+    "description": "Number of known Zigbee devices."
+  },
+  {
+    "label": "zigbeeValue",
+    "type": "func",
+    "insert": "zigbeeValue(${0}, ${1})",
+    "detail": "zigbeeValue(short:number, attr:string) => value:float",
+    "description": "Read the last normalized value of a Zigbee attribute by name."
+  },
+  {
+    "label": "zigbeeRaw",
+    "type": "func",
+    "insert": "zigbeeRaw(${0}, ${1}, ${2}, ${3}, ${4})",
+    "detail": "zigbeeRaw(short:number, endpoint:number, cluster:number, command:number, payloadHex?:string) => ok:number",
+    "description": "Send a raw cluster-specific Zigbee ZCL command with optional hex payload."
+  },
+  {
+    "label": "zigbee_attr",
+    "type": "event",
+    "detail": "Zigbee attribute update<br>$e0=short:number $e1=cluster:number $e2=attr:number $e3=value:number",
+    "description": ""
+  },
+  {
+    "label": "zigbee_join",
+    "type": "event",
+    "detail": "Zigbee device joined<br>$e0=short:number $e1=ieee_lo:uint $e2=ieee_hi:uint",
+    "description": ""
+  },
+  {
+    "label": "zigbee_leave",
+    "type": "event",
+    "detail": "Zigbee device left<br>$e0=short:number",
+    "description": ""
+  },
+  {
+    "label": "zigbee_action",
+    "type": "event",
+    "detail": "Zigbee button action<br>$e0=short:number $e1=action:number $e2=value:number",
+    "description": ""
+  }
+]

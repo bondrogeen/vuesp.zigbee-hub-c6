@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "manufacturer": "_TZ3000_baeiitad",
+  "model": "TS0207",
+  "binds": [],
+  "reports": [],
+  "attrs": [
+    {
+      "endpoint": 1,
+      "cluster": 1280,
+      "attr": 2,
+      "type": 25,
+      "flags": 0,
+      "name": "zone",
+      "scale": 0,
+      "unit": 0
+    }
+  ],
+  "commands": [],
+  "actions": [],
+  "gestures": []
+}

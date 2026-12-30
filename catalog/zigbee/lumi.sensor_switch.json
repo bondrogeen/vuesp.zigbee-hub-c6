@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "manufacturer": "LUMI",
+  "model": "lumi.sensor_switch",
+  "binds": [],
+  "reports": [],
+  "attrs": [],
+  "commands": [],
+  "actions": [
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 1,
+      "name": "single"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 2,
+      "name": "double"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 3,
+      "name": "triple"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 4,
+      "name": "quadruple"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 5,
+      "name": "hold"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 6,
+      "name": "release"
+    },
+    {
+      "endpoint": 0,
+      "cluster": 0,
+      "command": 0,
+      "flags": 4,
+      "manufacturerCode": 0,
+      "payloadLen": 0,
+      "payload": "",
+      "actionId": 7,
+      "name": "many"
+    }
+  ],
+  "gestures": [
+    {
+      "endpoint": 1,
+      "cluster": 6,
+      "attr": 0,
+      "type": 16,
+      "flags": 0,
+      "manufacturerCode": 0,
+      "kind": 0,
+      "pressValue": 0,
+      "releaseValue": 1,
+      "holdMs": 1000,
+      "singleActionId": 1,
+      "doubleActionId": 0,
+      "tripleActionId": 0,
+      "quadrupleActionId": 0,
+      "manyActionId": 0,
+      "holdActionId": 5,
+      "releaseActionId": 6
+    },
+    {
+      "endpoint": 1,
+      "cluster": 6,
+      "attr": 32768,
+      "type": 32,
+      "flags": 0,
+      "manufacturerCode": 0,
+      "kind": 1,
+      "pressValue": 0,
+      "releaseValue": 0,
+      "holdMs": 0,
+      "singleActionId": 1,
+      "doubleActionId": 2,
+      "tripleActionId": 3,
+      "quadrupleActionId": 4,
+      "manyActionId": 7,
+      "holdActionId": 0,
+      "releaseActionId": 0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+id: zigbee
+version: 1
+
+label:
+  ru: Zigbee
+  en: Zigbee
+description:
+  ru: Нативный Zigbee-координатор на ESP32-C6.
+  en: Native ESP32-C6 Zigbee coordinator.
+
+category: integration
+default: false
+removable: true
+
+requires:
+  board:
+    - esp32-c6
+
+firmware:
+  files:
+    - src/zigbee
+  srcFilter:
+    exclude:
+      - zigbee/*
+  lifecycle:
+    order: 45
+    include: src/zigbee/zigbee_service.h
+    setup:
+      - call: setupZigbee
+        stage: setup
+      - call: setupZigbeeModule
+        stage: setup-after-server
+    loop:
+      call: loopZigbee
+      stage: loop
+
+web:
+  locales:
+    - zigbee
+
+script:
+  events:
+    - id: 8
+      name: zigbee_attr
+      args: [short, cluster, attr, value]
+      description: Zigbee attribute report
+    - id: 9
+      name: zigbee_join
+      args: [short, ieee_lo, ieee_hi]
+      description: Zigbee device joined
+    - id: 11
+      name: zigbee_leave
+      args: [short]
+      description: Zigbee device left
+    - id: 12
+      name: zigbee_action
+      args: [short, action, value]
+      description: Zigbee button action
+  functions:
+    - id: 9
+      name: zigbeePermit
+      minArgs: 1
+      maxArgs: 1
+      ret: int
+      description: permit join Zigbee devices for seconds
+    - id: 10
+      name: zigbeeCmd
+      minArgs: 2
+      maxArgs: 4
+      ret: int
+      description: Zigbee command (short, command, value?, endpoint?)
+    - id: 11
+      name: zigbeeRead
+      minArgs: 2
+      maxArgs: 2
+      ret: int
+      description: Zigbee read attribute by name (short, attr)
+    - id: 12
+      name: zigbeeCount
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: Zigbee device count
+    - id: 17
+      name: zigbeeValue
+      minArgs: 2
+      maxArgs: 2
+      ret: float
+      description: Zigbee attribute value by name (short, attr)
+    - id: 18
+      name: zigbeeRaw
+      minArgs: 4
+      maxArgs: 5
+      ret: int
+      description: raw Zigbee command (short, endpoint, cluster, command, payloadHex?)

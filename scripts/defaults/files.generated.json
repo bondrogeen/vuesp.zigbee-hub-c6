@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "files": [
+    {
+      "name": "boot.bc",
+      "sha256": "aef28a25677ddcd61c55ff4e05b3eb4e2dac90f3a00daf071f273a9c43fb27f6"
+    },
+    {
+      "name": "gpio_demo.bc",
+      "sha256": "11d57cd7cd8b32769067393da20717771db741033b63794441bc1a79fa1de047"
+    },
+    {
+      "name": "gpio_events.bc",
+      "sha256": "455d9bd756b85bd0d5476d1cda0ff0280a404d833580a252d3d4e581d9129451"
+    },
+    {
+      "name": "zigbee_cmd.bc",
+      "sha256": "e69dbdde3b9bd053250ff94d71d4b0b17086bd3a7296cf6c2599a47ec3a3795d"
+    },
+    {
+      "name": "zigbee_data.bc",
+      "sha256": "7d575bb88531ae7146b4d8369204dd52e927621519a991bfc7f6363ddbcfa798"
+    },
+    {
+      "name": "zigbee_log.bc",
+      "sha256": "687e6ac35b91f0ddd0057995593c44edda5f886155ebdee642de3aaaeab683ff"
+    }
+  ]
+}

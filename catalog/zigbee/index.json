@@ -1,0 +1,14 @@
+{
+  "profiles": [
+    {
+      "file": "lumi.sensor_switch.json",
+      "name": "Xiaomi WXKG01LM",
+      "description": "Кнопка Xiaomi/Aqara: single/double/triple/quadruple/hold/release/many, батарея, счётчик отключений питания"
+    },
+    {
+      "file": "ts0207.json",
+      "name": "Tuya TS0207",
+      "description": "Датчик протечки воды (Tuya TS0207)"
+    }
+  ]
+}

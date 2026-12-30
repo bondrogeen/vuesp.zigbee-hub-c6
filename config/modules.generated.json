@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "dashboard",
+      "label": {
+        "ru": "Dashboard",
+        "en": "Dashboard"
+      },
+      "description": {
+        "ru": "Панель с карточками устройств.",
+        "en": "Device dashboard with cards."
+      },
+      "category": "web",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": []
+      },
+      "web": {
+        "pages": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "id": "discovery",
+      "label": {
+        "ru": "Discovery",
+        "en": "Discovery"
+      },
+      "description": {
+        "ru": "Поиск устройств Vuesp в локальной сети.",
+        "en": "Vuesp device discovery in the local network."
+      },
+      "category": "firmware",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/discovery"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "discovery/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 60,
+          "include": "src/discovery/discovery.h",
+          "setup": {
+            "call": "setupDiscovery",
+            "stage": "setup-after-server"
+          },
+          "loop": {
+            "call": "loopDiscovery",
+            "stage": "loop-before-server"
+          }
+        },
+        "protocol": {
+          "file": "src/discovery/protocol/structs.h",
+          "structs": [
+            "Discovery"
+          ]
+        }
+      },
+      "web": {}
+    },
+    {
+      "id": "ethernet",
+      "label": {
+        "ru": "Ethernet",
+        "en": "Ethernet"
+      },
+      "description": {
+        "ru": "Проводная сеть через LAN8720 и настройки PHY.",
+        "en": "Wired network over LAN8720 with PHY settings."
+      },
+      "category": "network",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/init"
+        ]
+      },
+      "web": {
+        "locales": [
+          "eth"
+        ]
+      }
+    },
+    {
+      "id": "i2c",
+      "label": {
+        "ru": "I2C",
+        "en": "I2C"
+      },
+      "description": {
+        "ru": "Шина I2C: настройка, сканирование и обмен с устройствами.",
+        "en": "I2C bus: setup, scan and device transfers."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp8266",
+          "esp32",
+          "pico32",
+          "esp32-c3-devkitm-1",
+          "esp32-c6",
+          "esp32-s3"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/i2c"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "i2c/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 40,
+          "include": "src/i2c/i2c_service.h",
+          "setup": [
+            {
+              "call": "setupI2cModule",
+              "stage": "setup-before-device"
+            },
+            {
+              "call": "setupI2cScriptModule"
+            }
+          ],
+          "loop": "loopI2c"
+        },
+        "protocol": {
+          "file": "src/i2c/protocol.h",
+          "structs": [
+            "I2c"
+          ]
+        }
+      },
+      "web": {
+        "servicePages": [
+          "i2c"
+        ],
+        "locales": [
+          "i2c"
+        ]
+      }
+    },
+    {
+      "id": "modbus",
+      "label": {
+        "ru": "Modbus RTU",
+        "en": "Modbus RTU"
+      },
+      "description": {
+        "ru": "Профиль, master/slave и регистры Modbus.",
+        "en": "Profile, master/slave and Modbus registers."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32",
+          "esp32-c3-devkitm-1",
+          "esp32-s3"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/modbus"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "modbus/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 30,
+          "include": "src/modbus/modbus.h",
+          "first": "setupFirstModbus",
+          "setup": "setupModbus",
+          "loop": "loopModbus"
+        },
+        "protocol": {
+          "file": "src/modbus/protocol.h",
+          "structs": [
+            "ModbusDevice",
+            "ModbusPoint",
+            "ModbusProfile",
+            "ModbusBank",
+            "ModbusRaw",
+            "Modbus"
+          ]
+        }
+      },
+      "web": {
+        "servicePages": [
+          "modbus"
+        ],
+        "locales": [
+          "modbus"
+        ]
+      }
+    },
+    {
+      "id": "script",
+      "label": {
+        "ru": "Bytecode ScriptRunner",
+        "en": "Bytecode ScriptRunner"
+      },
+      "description": {
+        "ru": "Локальные сценарии, пакет скриптов и выполнение на VM.",
+        "en": "Local scripts, script pack and VM execution."
+      },
+      "category": "firmware",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/runner"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "runner/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 70,
+          "include": "src/runner/runner.h",
+          "setup": {
+            "call": "setupScript",
+            "stage": "setup-after-server"
+          },
+          "loop": {
+            "call": "loopScript",
+            "stage": "loop-after-wifi"
+          },
+          "time": "emitScriptTimeEvent"
+        },
+        "protocol": {
+          "file": "src/runner/protocol.h",
+          "structs": [
+            "ScriptCmd",
+            "ScriptStatus",
+            "Vars"
+          ]
+        }
+      },
+      "web": {
+        "pages": [
+          "script"
+        ],
+        "locales": [
+          "script",
+          "scriptStudio"
+        ]
+      }
+    },
+    {
+      "id": "serial",
+      "label": {
+        "ru": "Serial console",
+        "en": "Serial console"
+      },
+      "description": {
+        "ru": "Последовательная консоль UART2 с настройками и обменом по WebSocket.",
+        "en": "UART2 serial console with settings and WebSocket transport."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32",
+          "esp32-s3"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/serial"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "serial/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 50,
+          "include": "src/serial/serial.h",
+          "setup": "setupSerial",
+          "loop": "loopSerial"
+        },
+        "protocol": {
+          "file": "src/serial/protocol.h",
+          "structs": [
+            "SerialPort"
+          ]
+        }
+      },
+      "web": {
+        "servicePages": [
+          "serial"
+        ],
+        "locales": [
+          "serial"
+        ]
+      }
+    },
+    {
+      "id": "storage",
+      "label": {
+        "ru": "SD-карта",
+        "en": "SD card"
+      },
+      "description": {
+        "ru": "Дополнительная SD-карта. Файловый менеджер LittleFS работает всегда.",
+        "en": "Optional SD card. The LittleFS file manager is always available."
+      },
+      "category": "integration",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/storage"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "storage/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 20,
+          "include": "src/storage/sd_manager.h",
+          "setup": "setupStorage"
+        }
+      },
+      "web": {
+        "locales": [
+          "sd"
+        ]
+      }
+    },
+    {
+      "id": "usb",
+      "label": {
+        "ru": "USB OTG",
+        "en": "USB OTG"
+      },
+      "description": {
+        "ru": "USB device-режимы (CDC, HID, MSC, Vendor, composite).",
+        "en": "USB device modes (CDC, HID, MSC, Vendor, composite)."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32-s3"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/usb"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "usb/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 10,
+          "include": "src/usb/usb.h",
+          "first": {
+            "call": "setupFirstUsb",
+            "stage": "first-before-device"
+          },
+          "setup": {
+            "call": "setupUsb",
+            "stage": "setup-after-server"
+          },
+          "loop": "loopUsb"
+        }
+      },
+      "web": {
+        "servicePages": [
+          "usb"
+        ],
+        "locales": [
+          "usb"
+        ]
+      }
+    },
+    {
+      "id": "zigbee",
+      "label": {
+        "ru": "Zigbee",
+        "en": "Zigbee"
+      },
+      "description": {
+        "ru": "Нативный Zigbee-координатор на ESP32-C6.",
+        "en": "Native ESP32-C6 Zigbee coordinator."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32-c6"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/zigbee"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "zigbee/*"
+          ]
+        },
+        "lifecycle": {
+          "order": 45,
+          "include": "src/zigbee/zigbee_service.h",
+          "setup": [
+            {
+              "call": "setupZigbee",
+              "stage": "setup"
+            },
+            {
+              "call": "setupZigbeeModule",
+              "stage": "setup-after-server"
+            }
+          ],
+          "loop": {
+            "call": "loopZigbee",
+            "stage": "loop"
+          }
+        }
+      },
+      "web": {
+        "locales": [
+          "zigbee"
+        ]
+      }
+    }
+  ]
+}
